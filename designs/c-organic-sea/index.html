@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasticrete — Design C: Organic Sea</title>
+<meta name="description" content="Turning plastic film waste into durable modular shelter.">
+<style>
+:root{
+  --sand:#f3ead7; --sand2:#e9dcc0; --deep:#0e3b43; --deep2:#0a2a30; --sea:#2a9d8f; --coral:#e76f51; --sun:#f4b942; --ink:#16282b; --muted:#587074;
+  --r:28px;
+  --font:"Avenir Next","Nunito","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --disp:"Avenir Next","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--sand);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:100px 0}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);margin-bottom:16px}
+.pill{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--sand2);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);margin-bottom:18px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:580px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:99px;font-weight:700;text-decoration:none;font-size:.95rem;border:2px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer;transition:.3s;font-family:inherit}
+.btn:hover{background:var(--deep);color:var(--sand);transform:translateY(-2px)}
+.btn.c{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.c:hover{background:#d4553a;border-color:#d4553a;box-shadow:0 12px 26px rgba(231,111,81,.4)}
+.btn.w{border-color:var(--sand);color:var(--sand)}.btn.w:hover{background:var(--sand);color:var(--deep)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:70;transition:.35s}
+header.solid{background:rgba(243,234,215,.92);backdrop-filter:blur(10px);box-shadow:0 2px 24px rgba(14,59,67,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:1.3rem;color:var(--sand)}
+header.solid .logo{color:var(--deep)}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.92rem;color:rgba(243,234,215,.8);transition:.2s;position:relative}
+header.solid nav a{color:var(--muted)}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--coral);transition:.3s}
+nav a:hover::after,nav a.active::after{width:100%}
+nav a:hover,nav a.active{color:var(--sand)}
+header.solid nav a:hover,header.solid nav a.active{color:var(--deep)}
+nav a.btn{padding:10px 22px;color:#fff;border-color:var(--coral);background:var(--coral)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;color:var(--sand);font-size:1.7rem}
+header.solid .burger{color:var(--deep)}
+
+/* hero */
+.hero{background:var(--deep);color:var(--sand);padding:170px 0 190px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6vw,5rem);margin-bottom:24px}
+.hero h1 span{color:var(--sun);position:relative;white-space:nowrap}
+.hero h1 span::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q12.5 0 25 5 T50 5 T75 5 T100 5' fill='none' stroke='%23e76f51' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hero .lead{color:rgba(243,234,215,.78);margin-bottom:36px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.cluster{position:relative;aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%}
+.hx{position:absolute;width:30%;aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .5s cubic-bezier(.3,1.6,.5,1);animation:float 7s ease-in-out infinite}
+.hx:hover{transform:scale(1.14) rotate(4deg);z-index:3}
+@keyframes float{50%{translate:0 -10px}}
+.waves{position:absolute;left:0;right:0;bottom:-1px;line-height:0}
+.waves{overflow:hidden}
+.waves svg{width:200%;max-width:none;height:110px;display:block}
+.waves .w1{animation:drift 14s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.photo{aspect-ratio:1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(145deg,var(--sea),var(--deep));position:relative;display:grid;place-items:center;max-width:430px}
+.photo span{font-size:5rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.fact{background:#fff8e8;border-radius:20px;padding:20px;text-align:center}
+.fact b{font-family:var(--disp);font-size:2.2rem;color:var(--coral);display:block;line-height:1.1}
+.fact span{font-size:.8rem;color:var(--muted)}
+
+/* process accordion */
+.dark{background:var(--deep);color:var(--sand)}
+.dark .pill{background:rgba(243,234,215,.12);color:var(--sun)}
+.dark .lead{color:rgba(243,234,215,.72)}
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.acc{display:grid;gap:12px;margin-top:30px}
+.ai{border:1.5px solid rgba(243,234,215,.2);border-radius:20px;overflow:hidden;transition:.3s}
+.ai.open{background:rgba(243,234,215,.07);border-color:var(--sun)}
+.ah{width:100%;display:flex;align-items:center;gap:16px;padding:20px 24px;background:none;border:0;color:inherit;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;text-align:left}
+.ah .num{width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--deep);display:grid;place-items:center;font-size:.9rem;flex:none}
+.ah .pm{margin-left:auto;font-size:1.5rem;transition:.3s}
+.ai.open .pm{transform:rotate(45deg)}
+.ab{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 24px 0 78px;color:rgba(243,234,215,.75)}
+.ai.open .ab{padding-bottom:22px}
+.vis{aspect-ratio:1;max-width:440px;margin-inline:auto;position:relative;width:100%;border-radius:50%;background:radial-gradient(circle at 50% 60%,#e9c98a,#c89c52);overflow:hidden;box-shadow:0 0 0 14px rgba(243,234,215,.07)}
+.layer{position:absolute;left:12%;right:12%;border-radius:40%;height:14%;opacity:0;transform:scale(.6);transition:.6s cubic-bezier(.3,1.5,.5,1)}
+.layer.on{opacity:.92;transform:none}
+.heat{position:absolute;inset:auto 0 0 0;height:0;background:linear-gradient(0deg,rgba(231,111,81,.75),transparent);transition:height .8s}
+.vis.hot .heat{height:55%}
+.vis small{position:absolute;top:14px;left:0;right:0;text-align:center;font-weight:700;color:var(--deep);letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+
+/* carousel */
+.car-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid var(--deep);background:none;color:var(--deep);font-size:1.3rem;cursor:pointer;transition:.25s}
+.arrows button:hover{background:var(--deep);color:var(--sand)}
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:40px 24px 30px;margin:0 -24px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 min(340px,82%);scroll-snap-align:start;background:#fff8e8;border-radius:var(--r);padding:34px;transition:.35s;border:2px solid transparent}
+.cc:hover{transform:translateY(-8px);border-color:var(--c,var(--coral));box-shadow:0 22px 40px rgba(14,59,67,.14)}
+.cc .ic{width:62px;height:62px;border-radius:20px;background:var(--c,var(--coral));display:grid;place-items:center;font-size:1.8rem;margin-bottom:24px}
+.cc h3{font-size:1.4rem;margin-bottom:10px}
+.cc p{color:var(--muted);font-size:.95rem}
+
+/* gallery */
+.hexgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:50px}
+.hexg{width:min(230px,42%);aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);cursor:pointer;position:relative;transition:.4s;border:0;display:block}
+.hexg:nth-child(even){margin-top:56px}
+.hexg:hover{transform:scale(1.07);z-index:2;filter:saturate(1.3)}
+.hexg span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem;text-align:center;padding:20px;background:rgba(14,59,67,.55);opacity:0;transition:.3s}
+.hexg:hover span,.hexg:focus-visible span{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(10,42,48,.92);display:none;place-items:center;z-index:100;padding:24px}
+.modal.open{display:grid}
+.modal .box{width:min(560px,100%);aspect-ratio:1;max-height:86vh;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;text-align:center;color:#fff;font-family:var(--disp);font-weight:800;font-size:1.6rem;padding:60px}
+.modal button{position:absolute;top:20px;right:26px;background:none;border:0;color:var(--sand);font-size:2.4rem;cursor:pointer}
+
+/* event */
+.event{background:var(--coral);color:#fff;border-radius:40px;padding:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden}
+.event::before,.event::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.event::before{width:300px;height:300px;right:-80px;top:-120px}
+.event::after{width:180px;height:180px;right:140px;bottom:-110px}
+.event .pill{background:rgba(255,255,255,.2);color:#fff}
+.event h3{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:12px}
+.event p{opacity:.92;max-width:540px}
+.event .btn{border-color:#fff;color:#fff;margin-top:24px}
+.event .btn:hover{background:#fff;color:var(--coral)}
+.cds{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;position:relative;z-index:1}
+.cds div{background:rgba(255,255,255,.18);border-radius:22px;padding:18px 22px;text-align:center;min-width:104px}
+.cds b{font-family:var(--disp);font-size:2.4rem;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.cds small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+
+/* contact */
+.contact{background:var(--deep);color:var(--sand);padding-bottom:70px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact .lead{color:rgba(243,234,215,.72)}
+.pts{list-style:none;margin-top:32px;display:grid;gap:14px}
+.pts li{display:flex;gap:14px;align-items:center}
+.pts i{font-style:normal;width:44px;height:44px;border-radius:14px;background:rgba(243,234,215,.1);display:grid;place-items:center}
+form{background:var(--sand);color:var(--ink);padding:38px;border-radius:var(--r);display:grid;gap:16px}
+.f{display:grid;gap:6px;font-weight:700;font-size:.82rem}
+input,textarea{font:inherit;font-weight:400;padding:14px 18px;border:2px solid var(--sand2);border-radius:16px;background:#fffaf0;transition:.2s;width:100%}
+input:focus,textarea:focus{outline:0;border-color:var(--sea)}
+.err{border-color:var(--coral)!important}
+textarea{min-height:120px;resize:vertical}
+.msg{min-height:1.3em;font-size:.9rem;font-weight:600}.msg.ok{color:#1f7a6d}.msg.bad{color:#c2410c}
+footer{background:var(--deep2);color:rgba(243,234,215,.6);padding:30px 0;font-size:.88rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.rv{opacity:0;transform:translateY(34px) scale(.98);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  section{padding:76px 0}.hero{padding:130px 0 150px}
+  .hero-grid,.about-grid,.proc,.cgrid{grid-template-columns:1fr;gap:44px}
+  .photo{max-width:300px}
+  .event{grid-template-columns:1fr;padding:36px}
+  .hexg:nth-child(even){margin-top:0}
+  .burger{display:block}
+  nav ul{position:absolute;top:76px;left:0;right:0;background:var(--sand);flex-direction:column;padding:26px;gap:20px;display:none;box-shadow:0 20px 30px rgba(0,0,0,.12)}
+  nav ul.open{display:flex}
+  nav a{color:var(--deep)!important}nav a.btn{color:#fff!important}
+}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.ab{padding-left:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#e76f51"/><polygon points="20,10 29,15 29,25 20,30 11,25 11,15" fill="#f4b942"/></svg>Plasticrete</a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#uses">Uses</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#events">Live</a></li>
+        <li><a class="btn" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" style="background:rgba(243,234,215,.12);color:var(--sun)">Waste → Shelter</span>
+      <h1>Homes made from the <span>ocean's</span> plastic problem.</h1>
+      <p class="lead">Layered film and hot sand become strong, waterproof pods that lock together like a honeycomb — built by hand, anywhere on Earth.</p>
+      <div class="cta"><a class="btn c" href="#process">See the process</a><a class="btn w" href="#uses">What it can build</a></div>
+    </div>
+    <div class="cluster" id="cluster" aria-hidden="true"></div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 2880 110" preserveAspectRatio="none" class="w1"><path fill="#f3ead7" d="M0 60 C240 120 480 0 720 60 S1200 120 1440 60 S1920 0 2160 60 S2640 120 2880 60 V110 H0Z"/></svg>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="photo rv" role="img" aria-label="Placeholder for a photo of a finished pod"><span>🐚</span></div>
+    <div class="rv">
+      <span class="pill">About</span>
+      <h2>Built on the world's most abundant waste.</h2>
+      <p class="lead">Single-use plastic film is nearly impossible to recycle conventionally. Plasticrete gives it a second life as lasting, waterproof architecture — using only layers, sand and heat.</p>
+      <div class="facts">
+        <div class="fact"><b data-n="50" data-s="%">0</b><span>of packaging is film</span></div>
+        <div class="fact"><b data-n="3">0</b><span>materials: film, sand, heat</span></div>
+        <div class="fact"><b data-n="0">0</b><span>factories needed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="dark" style="padding-top:110px">
+  <div class="wrap proc">
+    <div class="rv">
+      <span class="pill">How it works</span>
+      <h2>From bags to building blocks.</h2>
+      <p class="lead">Open each step — the sand bowl on the right reacts as you go.</p>
+      <div class="acc" id="acc">
+        <div class="ai open"><button class="ah" aria-expanded="true"><span class="num">1</span>Collect film waste<span class="pm">+</span></button><div class="ab"><p>Gather clean bags, pallet wrap and agricultural film that recyclers usually reject.</p></div></div>
+        <div class="ai"><button class="ah" aria-expanded="false"><span class="num">2</span>Layer around a form<span class="pm">+</span></button><div class="ab"><p>Wrap layer after layer around a structural form until the shell is thick and resilient.</p></div></div>
+        <div class="ai"><button class="ah" aria-expanded="false"><span class="num">3</span>Fuse in hot sand<span class="pm">+</span></button><div class="ab"><p>Bury the form in heated sand. Heat and weight fuse the layers without fully melting them.</p></div></div>
+        <div class="ai"><button class="ah" aria-expanded="false"><span class="num">4</span>Interlock the pods<span class="pm">+</span></button><div class="ab"><p>Connect finished pods by hand into domes, walls and honeycomb villages.</p></div></div>
+      </div>
+    </div>
+    <div class="vis rv" id="vis" role="img" aria-label="Diagram of film layers and heat"><small id="vlabel">Step 1 · Collect</small><div class="heat"></div></div>
+  </div>
+</section>
+
+<section id="uses">
+  <div class="wrap">
+    <div class="car-head rv">
+      <div><span class="pill">Applications</span><h2 style="margin:0">What a pod can become</h2></div>
+      <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+    </div>
+    <div class="car" id="car" tabindex="0" aria-label="Applications carousel">
+      <article class="cc" style="--c:#e76f51"><div class="ic">🏠</div><h3>Emergency shelter</h3><p>Local debris and sand become dome shelters, assembled quickly and by hand.</p></article>
+      <article class="cc" style="--c:#2a9d8f"><div class="ic">🌊</div><h3>Floating platforms</h3><p>Sealed, linked pods create buoyant platforms for floating communities.</p></article>
+      <article class="cc" style="--c:#f4b942"><div class="ic">🪸</div><h3>Reef restoration</h3><p>Textured, inert surfaces give coral and marine life room to settle.</p></article>
+      <article class="cc" style="--c:#6a994e"><div class="ic">⛰️</div><h3>Living walls</h3><p>Fill pods with soil on slopes and let plants grow through the open faces.</p></article>
+      <article class="cc" style="--c:#4d908e"><div class="ic">🛡️</div><h3>Coastal defence</h3><p>Domed clusters break up waves and are repaired one pod at a time.</p></article>
+      <article class="cc" style="--c:#b5838d"><div class="ic">🎨</div><h3>Art & design</h3><p>Colour and print from the original film make every pod unique.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><span class="pill">Gallery</span><h2>Prototypes, up close</h2></div>
+    <div class="hexgrid" id="hexgrid"></div>
+    <p style="text-align:center;margin-top:30px;color:var(--muted);font-size:.85rem">Placeholder hexagons — replace each background with a real photo.</p>
+  </div>
+</section>
+
+<section id="events" style="padding-top:20px">
+  <div class="wrap">
+    <div class="event rv">
+      <div>
+        <span class="pill">Upcoming livestream</span>
+        <h3>Playing with hot sand: live fusion demo</h3>
+        <p>Watch the process happen in real time and put your questions to the maker.</p>
+        <a class="btn" href="#contact">Remind me</a>
+      </div>
+      <div class="cds"><div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hours</small></div><div><b id="cm">00</b><small>Min</small></div><div><b id="cs">00</b><small>Sec</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <span class="pill">Contact</span>
+      <h2>Let's make something that lasts.</h2>
+      <p class="lead">Interested in a pilot, a workshop or a collaboration? Drop a line.</p>
+      <ul class="pts">
+        <li><i>✉️</i>hello@example.com</li>
+        <li><i>📍</i>Stamford, NY</li>
+        <li><i>▶️</i>Livestreams on YouTube</li>
+      </ul>
+    </div>
+    <form class="rv" id="form" novalidate>
+      <label class="f">Name<input name="name" required autocomplete="name"></label>
+      <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="f">Message<textarea name="message" required></textarea></label>
+      <button class="btn c" type="submit" style="justify-self:start">Send message</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><span>© 2026 Plasticrete</span><span>Made by hand from waste.</span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo preview"><button aria-label="Close">×</button><div class="box" id="mbox"></div></div>
+
+<script>
+(()=>{
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  // hero hex cluster
+  const cols=['#e76f51','#f4b942','#2a9d8f','#e9c98a','#4d908e','#d4553a','#6a994e'];
+  const pos=[[35,0],[0,26],[35,26],[70,26],[17.5,52],[52.5,52],[35,78]];
+  $('#cluster').innerHTML=pos.map((p,i)=>`<div class="hx" style="left:${p[0]}%;top:${p[1]*0.88}%;background:${cols[i]};animation-delay:${i*.5}s"></div>`).join('');
+
+  // header
+  const hdr=$('#hdr'),onScroll=()=>hdr.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+  const burger=$('#burger'),menu=$('#menu');
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰'});
+  $$('#menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='☰'}));
+  const links=$$('#menu a[href^="#"]:not(.btn)');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s=>spy.observe(s));
+
+  // reveal + counters
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);$$('[data-n]',e.target).forEach(count)}),{threshold:.15});
+  $$('.rv').forEach(el=>io.observe(el));
+  function count(el){const to=+el.dataset.n,s=el.dataset.s||'';let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+  // accordion + visual
+  const items=$$('.ai'),vis=$('#vis'),vlabel=$('#vlabel');
+  const labels=['Step 1 · Collect','Step 2 · Layer','Step 3 · Fuse','Step 4 · Interlock'];
+  const lcols=['#9ad1d4','#e76f51','#f4b942','#2a9d8f','#b5838d','#6a994e'];
+  const layers=[...Array(6)].map((_,i)=>{const d=document.createElement('div');d.className='layer';d.style.cssText=`bottom:${14+i*11}%;background:${lcols[i]}`;vis.appendChild(d);return d});
+  function open(i){
+    items.forEach((it,k)=>{const on=k===i;it.classList.toggle('open',on);$('.ah',it).setAttribute('aria-expanded',on);$('.ab',it).style.maxHeight=on?$('.ab',it).scrollHeight+30+'px':0});
+    vlabel.textContent=labels[i];
+    layers.forEach((l,k)=>l.classList.toggle('on',i>=1&&k<(i===1?3:6)));
+    vis.classList.toggle('hot',i>=2);
+  }
+  items.forEach((it,i)=>$('.ah',it).addEventListener('click',()=>open(i)));
+  open(0);
+  addEventListener('resize',()=>{const o=items.findIndex(x=>x.classList.contains('open'));if(o>-1)$('.ab',items[o]).style.maxHeight=$('.ab',items[o]).scrollHeight+30+'px'});
+
+  // carousel
+  const car=$('#car'),step=()=>(car.querySelector('.cc').offsetWidth+22);
+  $('#next').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+  $('#prev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')car.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')car.scrollBy({left:-step(),behavior:'smooth'})});
+
+  // hex gallery + modal
+  const g=[['Prototype 01','#e76f51,#8c2f1b'],['Film layers','#2a9d8f,#0e3b43'],['Hot-sand fusion','#f4b942,#b07a10'],['Water test','#4d908e,#1b4d4c'],['Cluster of three','#b5838d,#6d4552'],['Finished pod','#6a994e,#2f4a1b']];
+  $('#hexgrid').innerHTML=g.map(([t,c])=>`<button class="hexg rv" style="background:linear-gradient(145deg,${c})" data-t="${t}" data-c="${c}" aria-label="${t}"><span>${t}</span></button>`).join('');
+  $$('.hexg').forEach(el=>io.observe(el));
+  const modal=$('#modal'),mbox=$('#mbox');
+  $('#hexgrid').addEventListener('click',e=>{const b=e.target.closest('.hexg');if(!b)return;mbox.style.background=`linear-gradient(145deg,${b.dataset.c})`;mbox.textContent=b.dataset.t;modal.classList.add('open')});
+  modal.addEventListener('click',e=>{if(e.target===modal||e.target.tagName==='BUTTON')modal.classList.remove('open')});
+  addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+
+  // countdown
+  const target=new Date(Date.now()+30*864e5);target.setHours(18,0,0,0);
+  const tick=()=>{let d=Math.max(0,target-Date.now());[864e5,36e5,6e4,1e3].forEach((u,i)=>{const x=Math.floor(d/u);d-=x*u;$('#'+['cd','ch','cm','cs'][i]).textContent=String(x).padStart(2,'0')})};
+  tick();setInterval(tick,1000);
+
+  // form
+  const form=$('#form'),msg=$('#msg');
+  form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+    $$('input,textarea',form).forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));f.classList.toggle('err',bad);if(bad)ok=false});
+    msg.className='msg '+(ok?'ok':'bad');
+    msg.textContent=ok?'Validated — connect a backend or form service to deliver this.':'Please complete every field with valid details.';
+    if(ok)form.reset();
+  });
+})();
+</script>
+</body>
+</html>

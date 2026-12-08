@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasticrete — Design B: Dark Glass</title>
+<meta name="description" content="Turning plastic film waste into durable modular shelter.">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0d1117; --glass:rgba(255,255,255,.055); --line:rgba(255,255,255,.12);
+  --text:#e8edf3; --muted:#8f9bab; --a:#5eead4; --b:#a3e635; --c:#fb923c;
+  --grad:linear-gradient(120deg,var(--a),var(--b)); --r:20px;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;position:relative}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(2rem,4.2vw,3.3rem);margin-bottom:16px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--a);background:var(--glass);margin-bottom:22px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.lead{color:var(--muted);font-size:1.12rem;max-width:620px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:14px 26px;border-radius:12px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid var(--line);background:var(--glass);color:var(--text);transition:.25s;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--a);box-shadow:0 0 0 4px rgba(94,234,212,.12)}
+.btn.p{background:var(--grad);color:#041014;border:0}
+.btn.p:hover{box-shadow:0 8px 40px rgba(94,234,212,.35);transform:translateY(-2px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px)}
+
+/* ambient background */
+.blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.28;z-index:-1;pointer-events:none}
+.blob.b1{width:560px;height:560px;background:#0d9488;top:-120px;left:-120px}
+.blob.b2{width:520px;height:520px;background:#65a30d;top:40vh;right:-160px;opacity:.18}
+.blob.b3{width:480px;height:480px;background:#c2410c;bottom:-160px;left:25%;opacity:.14}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%)}
+
+/* nav */
+header{position:fixed;top:14px;left:0;right:0;z-index:60}
+.nav{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 24px;border-radius:99px}
+.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em;font-size:1.15rem}
+nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.88rem;color:var(--muted);padding:8px 14px;border-radius:99px;transition:.2s;display:block}
+nav a:hover,nav a.active{color:var(--text);background:rgba(255,255,255,.08)}
+nav a.btn.p{color:#041014;padding:9px 20px}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer;padding:4px 12px}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding-top:150px}
+.hero h1{font-size:clamp(2.8rem,7.4vw,6.2rem);margin-bottom:24px}
+.hero .lead{margin:0 auto 38px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.orb{position:relative;width:min(560px,90%);aspect-ratio:2/1;margin:70px auto 0}
+.orb svg{width:100%;height:100%;overflow:visible}
+.orb polygon{fill:rgba(94,234,212,.05);stroke:rgba(94,234,212,.5);stroke-width:1.2;transition:.4s}
+.orb polygon.lit{fill:rgba(163,230,53,.35);stroke:var(--b);filter:drop-shadow(0 0 8px var(--b))}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:rgba(255,255,255,.02)}
+.track{display:flex;gap:60px;width:max-content;animation:slide 32s linear infinite;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.track span::before{content:"✦";color:var(--a);margin-right:60px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.about-grid .glass{padding:36px}
+.about-grid h3{font-size:1.5rem;margin-bottom:12px}
+.about-grid p{color:var(--muted)}
+.big{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.big b{font-size:clamp(2.4rem,5vw,4rem);display:block}
+.big span{color:var(--muted);font-size:.9rem}
+
+/* process timeline */
+.tl{position:relative;margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.tl .bar{position:absolute;left:0;top:27px;height:2px;background:var(--grad);width:0;transition:width 1.4s ease;box-shadow:0 0 14px var(--a)}
+.tl.go .bar{width:100%}
+.stp{position:relative;padding-top:70px}
+.stp .n{position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;color:var(--a);transition:.4s}
+.stp:hover .n{background:var(--grad);color:#041014;border:0;transform:scale(1.1)}
+.stp h3{font-size:1.25rem;margin-bottom:8px}
+.stp p{color:var(--muted);font-size:.94rem}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:300px 1fr;gap:28px;margin-top:56px}
+.tab-list{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;padding:16px 18px;border-radius:14px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;font:inherit;font-weight:600;display:flex;gap:12px;align-items:center;transition:.25s}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.tab[aria-selected=true]{background:var(--glass);border-color:var(--line);color:var(--text);box-shadow:inset 3px 0 0 var(--a)}
+.panel{padding:44px;min-height:340px;display:none;animation:fade .5s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.panel .ic{font-size:2.6rem;margin-bottom:18px}
+.panel h3{font-size:1.9rem;margin-bottom:14px}
+.panel p{color:var(--muted);max-width:560px}
+.panel ul{margin-top:22px;list-style:none;display:flex;gap:10px;flex-wrap:wrap}
+.panel li{padding:6px 14px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;color:var(--a)}
+
+/* gallery */
+.masonry{columns:3;column-gap:18px;margin-top:50px}
+.m{break-inside:avoid;margin-bottom:18px;border-radius:var(--r);position:relative;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.m div{transition:transform .6s}
+.m:hover div{transform:scale(1.08)}
+.m span{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600;font-size:.9rem;transform:translateY(8px);opacity:0;transition:.35s}
+.m:hover span{opacity:1;transform:none}
+.h1{height:300px;background:linear-gradient(135deg,#0f766e,#134e4a)}
+.h2{height:200px;background:linear-gradient(135deg,#4d7c0f,#1a2e05)}
+.h3{height:380px;background:linear-gradient(160deg,#c2410c,#431407)}
+.h4{height:240px;background:linear-gradient(135deg,#1d4ed8,#172554)}
+.h5{height:320px;background:linear-gradient(135deg,#a21caf,#3b0764)}
+.h6{height:200px;background:linear-gradient(135deg,#ca8a04,#422006)}
+
+/* event */
+.banner{padding:50px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(94,234,212,.28),transparent 70%)}
+.live{display:inline-flex;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#fb7185;margin-bottom:14px}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#f43f5e;animation:pulse 1.2s infinite}
+.banner h3{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:12px}
+.banner p{color:var(--muted);max-width:560px}
+.cd{display:flex;gap:12px;position:relative;z-index:1}
+.cd div{text-align:center;padding:16px 14px;min-width:78px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.cd b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.cd small{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px}
+.contact .glass{padding:38px}
+.contact h3{font-size:1.5rem;margin-bottom:10px}
+.links{margin-top:28px;display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--muted);transition:.2s}
+.links a:hover{color:var(--text);border-color:var(--a);transform:translateX(4px)}
+form{display:grid;gap:18px}
+.fl{position:relative}
+.fl input,.fl textarea{width:100%;padding:22px 16px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font:inherit;transition:.2s}
+.fl textarea{min-height:120px;resize:vertical}
+.fl label{position:absolute;left:16px;top:15px;color:var(--muted);font-size:.95rem;transition:.2s;pointer-events:none}
+.fl input:focus,.fl textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px rgba(94,234,212,.12)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:6px;font-size:.7rem;color:var(--a)}
+.fl .err{border-color:#f43f5e}
+.msg{font-size:.9rem;min-height:1.3em}.msg.ok{color:var(--b)}.msg.bad{color:#fb7185}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(30px);filter:blur(6px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+@media(max-width:900px){
+  section{padding:80px 0}
+  .about-grid,.contact{grid-template-columns:1fr}.big{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr;gap:34px}.tl::before,.tl .bar{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl.go .bar{width:2px;height:100%}.tl .bar{height:0;width:2px;transition:height 1.4s}
+  .stp{padding:0 0 0 76px}
+  .tabs{grid-template-columns:1fr}.tab-list{flex-direction:row;overflow-x:auto;padding-bottom:6px}.tab{white-space:nowrap}
+  .masonry{columns:2}
+  .banner{grid-template-columns:1fr;padding:32px}
+  .burger{display:block}
+  nav ul{position:absolute;top:64px;left:14px;right:14px;flex-direction:column;padding:14px;border-radius:20px;background:rgba(13,17,23,.95);border:1px solid var(--line);display:none}
+  nav ul.open{display:flex}
+  .nav{position:relative}
+}
+@media(max-width:520px){.masonry{columns:1}.cd{gap:8px}.cd div{min-width:0;flex:1;padding:12px 6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<header>
+  <div class="wrap">
+    <div class="nav glass">
+      <a class="logo" href="#top">plastic<span class="grad">rete</span></a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#uses">Uses</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#events">Live</a></li>
+          <li><a class="btn p" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Open-source style, community-built</span>
+    <h1>Waste plastic in.<br><span class="grad">Shelter out.</span></h1>
+    <p class="lead">A hand-made building system that fuses single-use film with heated sand into waterproof, interlocking modular pods.</p>
+    <div class="cta">
+      <a class="btn p" href="#process">How it works →</a>
+      <a class="btn" href="#gallery">See prototypes</a>
+    </div>
+    <div class="orb" aria-hidden="true"><svg viewBox="0 0 400 200" id="orb"></svg></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="tag">About</span>
+      <h2>A material born from a <span class="grad">problem</span>.</h2>
+      <p class="lead">Film plastic is everywhere and almost impossible to recycle. We turn it into something that lasts.</p>
+    </div>
+    <div class="about-grid">
+      <div class="glass rv"><h3>The problem</h3><p>Bags, pallet wrap and agricultural film make up about half of packaging waste, and most of it escapes conventional recycling streams.</p></div>
+      <div class="glass rv"><h3>The approach</h3><p>Layer film around a form, then embed it in hot sand. Weight and heat fuse the layers into a tough shell, with no full melting and no heavy machinery.</p></div>
+      <div class="glass big rv">
+        <div><b class="grad" data-n="50" data-s="%">0</b><span>of film in packaging waste</span></div>
+        <div><b class="grad" data-n="1" data-s=" tool">0</b><span>core tool: a sand heater</span></div>
+        <div><b class="grad" data-n="0">0</b><span>factories needed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="center rv"><span class="tag">Process</span><h2>Four steps. <span class="grad">Zero factories.</span></h2></div>
+    <div class="tl" id="tl">
+      <div class="bar"></div>
+      <div class="stp rv"><div class="n">01</div><h3>Collect</h3><p>Source clean film waste: bags, wrap, agricultural sheeting.</p></div>
+      <div class="stp rv"><div class="n">02</div><h3>Layer</h3><p>Wrap layers around a form to build up a resilient shell.</p></div>
+      <div class="stp rv"><div class="n">03</div><h3>Fuse</h3><p>Bury the form in hot sand and let heat and weight bond it.</p></div>
+      <div class="stp rv"><div class="n">04</div><h3>Assemble</h3><p>Interlock pods by hand into domes, walls and villages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="uses">
+  <div class="wrap">
+    <div class="center rv"><span class="tag">Applications</span><h2>One module, <span class="grad">many futures</span>.</h2></div>
+    <div class="tabs rv">
+      <div class="tab-list" role="tablist" aria-label="Applications">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">🏠 Emergency shelter</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">🌊 Floating platforms</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">🪸 Reef restoration</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">⛰️ Living walls</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">🛡️ Coastal defence</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">🎨 Art & design</button>
+      </div>
+      <div class="panels glass">
+        <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0"><div class="ic">🏠</div><h3>Emergency shelter</h3><p>Plastic debris and sand are often the most abundant materials after a crisis. Pods can be made on-site and assembled by hand into dome shelters.</p><ul><li>Fast</li><li>Local</li><li>No heavy equipment</li></ul></div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="ic">🌊</div><h3>Floating platforms</h3><p>Linked, sealed pods can form buoyant platforms and floating villages.</p><ul><li>Waterproof</li><li>Modular</li><li>Expandable</li></ul></div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ic">🪸</div><h3>Reef restoration</h3><p>A textured, inert surface gives corals and marine life a three-dimensional place to settle.</p><ul><li>Inert</li><li>Textured</li><li>3D habitat</li></ul></div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="ic">⛰️</div><h3>Living walls</h3><p>Fill hollow pods with earth to stabilise slopes and let plants grow through the open faces.</p><ul><li>Slope stabilising</li><li>Planted</li><li>Terraced</li></ul></div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><div class="ic">🛡️</div><h3>Coastal defence</h3><p>Domed clusters can disperse wave energy and be repaired pod by pod.</p><ul><li>Wave attenuation</li><li>Repairable</li></ul></div>
+        <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><div class="ic">🎨</div><h3>Art & design</h3><p>Layered film carries colour and print from its past life, so no two pods look alike.</p><ul><li>Unique</li><li>Translucent</li><li>Sculptural</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="center rv"><span class="tag">Gallery</span><h2>Prototypes <span class="grad">in the wild</span></h2></div>
+    <div class="masonry">
+      <div class="m rv"><div class="h1"></div><span>Prototype 01</span></div>
+      <div class="m rv"><div class="h2"></div><span>Film layers</span></div>
+      <div class="m rv"><div class="h3"></div><span>Hot-sand fusion</span></div>
+      <div class="m rv"><div class="h4"></div><span>Water test</span></div>
+      <div class="m rv"><div class="h5"></div><span>Cluster of three</span></div>
+      <div class="m rv"><div class="h6"></div><span>Finished pod</span></div>
+    </div>
+    <p class="center" style="margin-top:8px;color:var(--muted);font-size:.85rem">Placeholder tiles — swap in real photos.</p>
+  </div>
+</section>
+
+<section id="events" style="padding-top:20px">
+  <div class="wrap">
+    <div class="banner glass rv">
+      <div>
+        <div class="live">UPCOMING LIVESTREAM</div>
+        <h3>Playing with hot sand: live fusion demo</h3>
+        <p>See the process in real time and ask questions about structure, limits and what comes next.</p>
+        <p style="margin-top:22px"><a class="btn p" href="#contact">Get a reminder</a></p>
+      </div>
+      <div class="cd" aria-label="Countdown"><div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hrs</small></div><div><b id="cm">00</b><small>Min</small></div><div><b id="cs">00</b><small>Sec</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="center rv"><span class="tag">Contact</span><h2>Start a <span class="grad">conversation</span>.</h2></div>
+    <div class="contact">
+      <div class="glass rv">
+        <h3>Say hello</h3>
+        <p style="color:var(--muted)">Partnerships, pilot projects, press or questions — all welcome.</p>
+        <div class="links"><a href="mailto:hello@example.com">hello@example.com <span>→</span></a><a href="#">LinkedIn <span>→</span></a><a href="#">YouTube <span>→</span></a></div>
+      </div>
+      <form class="glass rv" id="form" novalidate>
+        <div class="fl"><input id="n" name="name" placeholder=" " required autocomplete="name"><label for="n">Name</label></div>
+        <div class="fl"><input id="e" name="email" type="email" placeholder=" " required autocomplete="email"><label for="e">Email</label></div>
+        <div class="fl"><textarea id="m" name="message" placeholder=" " required></textarea><label for="m">Message</label></div>
+        <button class="btn p" type="submit" style="justify-self:start">Send message</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><span>© 2026 Plasticrete</span><span>Built from waste, assembled by hand.</span></div></footer>
+
+<script>
+(()=>{
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  // interactive hex grid in hero
+  const orb=$('#orb'), R=22, w=Math.sqrt(3)*R; let html='';
+  for(let r=0;r<7;r++)for(let c=0;c<11;c++){
+    const x=c*w+(r%2?w/2:0)+10, y=r*R*1.5+18;
+    const p=[...Array(6)].map((_,i)=>{const a=Math.PI/180*(60*i-30);return (x+R*Math.cos(a)).toFixed(1)+','+(y+R*Math.sin(a)).toFixed(1)}).join(' ');
+    html+=`<polygon points="${p}"/>`;
+  }
+  orb.innerHTML=html;
+  const polys=$$('polygon',orb);
+  setInterval(()=>{const p=polys[Math.random()*polys.length|0];p.classList.add('lit');setTimeout(()=>p.classList.remove('lit'),1400)},260);
+  polys.forEach(p=>p.addEventListener('mouseenter',()=>{p.classList.add('lit');setTimeout(()=>p.classList.remove('lit'),900)}));
+
+  // marquee
+  const words=['Waterproof','Modular','Hand-assembled','Zero factories','Interlocking','Locally made','Reef-friendly','UV-resistant'];
+  $('#track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+  // menu
+  const burger=$('#burger'),menu=$('#menu');
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  $$('#menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+  // scrollspy
+  const links=$$('#menu a[href^="#"]:not(.btn)');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s=>spy.observe(s));
+
+  // reveal, counters, timeline
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; e.target.classList.add('in'); io.unobserve(e.target);
+    $$('[data-n]',e.target).forEach(count);
+  }),{threshold:.15});
+  $$('.rv').forEach(el=>io.observe(el));
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#tl').classList.add('go');o.disconnect()}},{threshold:.3}).observe($('#tl'));
+  function count(el){const to=+el.dataset.n,s=el.dataset.s||'';let t0;
+    const f=t=>{t0??=t;const p=Math.min((t-t0)/1300,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+  // tabs (keyboard accessible)
+  const tabs=$$('.tab'),panels=$$('.panel');
+  function pick(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});panels.forEach((p,k)=>{p.classList.toggle('on',k===i);p.hidden=k!==i})}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{
+    const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()})});
+  pick(0);
+
+  // countdown
+  const target=new Date(Date.now()+45*864e5);target.setHours(18,0,0,0);
+  const tick=()=>{let d=Math.max(0,target-Date.now());
+    [864e5,36e5,6e4,1e3].forEach((u,i)=>{const x=Math.floor(d/u);d-=x*u;$('#'+['cd','ch','cm','cs'][i]).textContent=String(x).padStart(2,'0')})};
+  tick();setInterval(tick,1000);
+
+  // form
+  const form=$('#form'),msg=$('#msg');
+  form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+    $$('input,textarea',form).forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));f.classList.toggle('err',bad);if(bad)ok=false});
+    msg.className='msg '+(ok?'ok':'bad');
+    msg.textContent=ok?'Message validated — connect a backend or form service to deliver it.':'Please complete every field with valid details.';
+    if(ok)form.reset();
+  });
+})();
+</script>
+</body>
+</html>

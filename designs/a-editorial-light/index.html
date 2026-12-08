@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasticrete — Design A: Editorial Light</title>
+<meta name="description" content="Turning plastic film waste into durable modular shelter.">
+<style>
+:root{
+  --bg:#f6f2ea; --paper:#fffdf8; --ink:#1d1b17; --muted:#6b665c; --line:#e0d9c9;
+  --accent:#c2410c; --accent-d:#9a3412; --green:#2f5d46; --r:18px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:18px}
+section{padding:110px 0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:.25s;cursor:pointer;font-size:.95rem;background:transparent;font-family:inherit;color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{background:var(--accent-d);border-color:var(--accent-d)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:1.5rem;text-decoration:none;font-weight:600}
+.logo b{color:var(--accent)}
+nav ul{display:flex;gap:32px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.92rem;color:var(--muted);transition:.2s}
+nav a:hover,nav a.active{color:var(--ink)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--ink);margin:6px 8px;transition:.3s}
+
+/* hero */
+.hero{padding:90px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);margin-bottom:26px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero .lead{margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.art{aspect-ratio:1/1.1;border-radius:200px 200px var(--r) var(--r);background:
+  radial-gradient(circle at 30% 25%,#f7c59f 0,transparent 45%),
+  radial-gradient(circle at 75% 70%,#9ec5ab 0,transparent 50%),
+  linear-gradient(160deg,#e9d8b8,#cdb48a);position:relative;overflow:hidden;border:1px solid var(--line)}
+.art svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.badge{position:absolute;left:-18px;bottom:36px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 14px 30px rgba(0,0,0,.08);font-size:.85rem}
+.badge strong{display:block;font-family:var(--serif);font-size:1.5rem}
+.art-wrap{position:relative}
+
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--paper);padding:46px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat b{font-family:var(--serif);font-size:2.8rem;display:block;font-weight:500}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.about p+p{margin-top:18px}
+.about p{color:var(--muted)}
+.quote{font-family:var(--serif);font-size:1.7rem;line-height:1.35;border-left:3px solid var(--accent);padding-left:26px;margin-top:10px}
+
+/* steps */
+.steps{background:var(--ink);color:#f6f2ea;border-radius:32px;margin:0 24px}
+.steps .eyebrow{color:#f59e6b}
+.steps .lead{color:#b9b3a5}
+.step-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid #3a372f}
+.step{padding:34px 26px 10px 0;border-right:1px solid #3a372f;padding-left:26px}
+.step:first-child{padding-left:0}.step:last-child{border-right:0}
+.step i{font-family:var(--serif);font-size:3.4rem;color:#f59e6b;font-style:normal;display:block;line-height:1;margin-bottom:18px}
+.step h3{font-size:1.35rem;margin-bottom:10px}
+.step p{color:#b9b3a5;font-size:.94rem}
+
+/* bento features */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:50px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.3s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,40,10,.1)}
+.tile.s2{grid-column:span 2}.tile.s3{grid-column:span 3}.tile.s4{grid-column:span 4}.tile.s6{grid-column:1/-1}
+.tile.dark{background:var(--green);color:#eaf3ee;border-color:var(--green)}
+.tile.dark p{color:#bcd5c7}
+.tile.warm{background:#f4dcc6}
+.tile .ico{width:46px;height:46px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:1.4rem;margin-bottom:22px}
+.tile.dark .ico{background:rgba(255,255,255,.12)}
+.tile h3{font-size:1.4rem;margin-bottom:10px}
+.tile p{color:var(--muted);font-size:.95rem}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.85rem;font-family:inherit;color:var(--muted);transition:.2s}
+.chip.on,.chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px;margin-top:40px}
+.g{border-radius:var(--r);position:relative;overflow:hidden;cursor:pointer;transition:.4s}
+.g::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;background:rgba(255,253,248,.92);padding:5px 12px;border-radius:99px;font-size:.78rem;font-weight:600}
+.g:hover{transform:scale(.985)}
+.g.hide{display:none}
+.g1{grid-column:span 5;grid-row:span 3;background:linear-gradient(135deg,#d8a679,#a65f33)}
+.g2{grid-column:span 4;grid-row:span 2;background:linear-gradient(135deg,#9ec5ab,#2f5d46)}
+.g3{grid-column:span 3;grid-row:span 2;background:linear-gradient(135deg,#9db7d5,#41638a)}
+.g4{grid-column:span 4;grid-row:span 1;background:linear-gradient(135deg,#efd9a3,#c79d3d)}
+.g5{grid-column:span 3;grid-row:span 1;background:linear-gradient(135deg,#d9b3c3,#8d4a65)}
+.lightbox{position:fixed;inset:0;background:rgba(20,18,14,.85);display:none;place-items:center;z-index:100;padding:30px}
+.lightbox.open{display:grid}
+.lightbox div{width:min(860px,100%);aspect-ratio:16/10;border-radius:20px;display:grid;place-items:end start;padding:26px;color:#fff;font-family:var(--serif);font-size:1.8rem}
+.lightbox button{position:absolute;top:22px;right:26px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer}
+
+/* event */
+.event{background:var(--paper);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:240px 1fr auto;gap:40px;align-items:center;padding:40px 46px}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:30px}
+.date b{font-family:var(--serif);font-size:4.4rem;line-height:1;display:block;color:var(--accent)}
+.date span{text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;color:var(--muted)}
+.event h3{font-size:1.9rem;margin-bottom:8px}
+.event p{color:var(--muted)}
+.count{display:flex;gap:10px;margin-top:16px}
+.count div{background:var(--bg);border-radius:10px;padding:8px 12px;text-align:center;min-width:58px}
+.count b{display:block;font-family:var(--serif);font-size:1.4rem}
+.count small{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.info li{list-style:none;padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:.95rem}
+.info li span{color:var(--muted)}
+form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-size:.82rem;font-weight:600;display:grid;gap:7px}
+input,textarea{font:inherit;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);transition:.2s;width:100%}
+input:focus,textarea:focus{outline:0;border-color:var(--accent);background:#fff}
+input.err,textarea.err{border-color:#d11}
+textarea{min-height:130px;resize:vertical}
+.msg{font-size:.9rem;min-height:1.3em}
+.msg.ok{color:var(--green)}.msg.bad{color:#d11}
+
+footer{border-top:1px solid var(--line);padding:50px 0 34px;margin-top:60px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;color:var(--muted);font-size:.9rem}
+.foot nav ul{gap:22px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  section{padding:80px 0}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .art-wrap{max-width:420px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+  .step-list{grid-template-columns:1fr 1fr}.step{border-right:0;padding-left:0;border-bottom:1px solid #3a372f;padding-bottom:26px}
+  .bento{grid-template-columns:1fr 1fr}.tile.s2,.tile.s3,.tile.s4,.tile.s6{grid-column:span 2}
+  .gallery{grid-template-columns:repeat(6,1fr);grid-auto-rows:110px}
+  .g1{grid-column:span 6;grid-row:span 2}.g2,.g3{grid-column:span 3;grid-row:span 2}.g4,.g5{grid-column:span 3}
+  .event{grid-template-columns:1fr;padding:30px}.date{border:0;text-align:left;padding:0}
+  .burger{display:block}
+  nav ul{position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;padding:24px;gap:18px;border-bottom:1px solid var(--line);display:none}
+  nav ul.open{display:flex}
+  .steps{margin:0 12px;border-radius:24px}
+}
+@media(max-width:560px){.row{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.tile.s2,.tile.s3,.tile.s4,.tile.s6{grid-column:span 1}.step-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Plastic<b>rete</b></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#uses">Uses</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a class="btn solid" href="#contact" style="padding:9px 20px;color:#fff">Get in touch</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <p class="eyebrow">Sustainable modular architecture</p>
+      <h1>Building shelter from <em>waste</em> we already have.</h1>
+      <p class="lead">Single-use plastic film and heated sand, fused into waterproof, hand-assembled modular pods that anyone can make anywhere.</p>
+      <div class="cta">
+        <a class="btn solid" href="#process">See how it works →</a>
+        <a class="btn" href="#gallery">View the pods</a>
+      </div>
+    </div>
+    <div class="art-wrap rv">
+      <div class="art" role="img" aria-label="Illustration of interlocking hexagonal pods">
+        <svg viewBox="0 0 400 440" fill="none" stroke="#1d1b17" stroke-width="1.5">
+          <g id="hexes"></g>
+        </svg>
+      </div>
+      <div class="badge"><strong>100%</strong>reused plastic film</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat rv"><b data-n="50">0</b><span>% of packaging is film</span></div>
+    <div class="stat rv"><b data-n="12">0</b><span>pods per village cluster</span></div>
+    <div class="stat rv"><b data-n="0">0</b><span>factories required</span></div>
+    <div class="stat rv"><b data-n="100" data-suffix="+">0</b><span>years of intended lifespan</span></div>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <p class="eyebrow">The idea</p>
+      <h2>A building material that starts as a problem.</h2>
+      <p class="quote">“Plastic film is the hardest waste to recycle — so we build with it instead.”</p>
+    </div>
+    <div class="rv">
+      <p>Bags, pallet wrap and agricultural film make up roughly half of all plastic packaging. Conventional recycling rarely handles it, so most of it ends up in landfill, rivers and oceans.</p>
+      <p>Plasticrete wraps layers of this film around a form and fuses them with the weight and heat of sand — no complete melting, no big industrial plant. The result is a tough, waterproof shell that interlocks with its neighbours to form a honeycomb village.</p>
+      <p style="margin-top:28px"><a class="btn" href="#uses">Explore the uses</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="steps">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Four steps from waste to wall.</h2>
+    <p class="lead">A simple process with simple equipment, designed to be repeated by communities.</p>
+    <div class="step-list">
+      <div class="step rv"><i>01</i><h3>Collect</h3><p>Gather clean thermoplastic film: bags, wrap, agricultural sheeting.</p></div>
+      <div class="step rv"><i>02</i><h3>Layer</h3><p>Wrap many layers around a structural form to build thickness.</p></div>
+      <div class="step rv"><i>03</i><h3>Fuse</h3><p>Embed the form in hot sand; heat and weight bond the layers.</p></div>
+      <div class="step rv"><i>04</i><h3>Assemble</h3><p>Interlock finished pods by hand into walls, domes and clusters.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="uses">
+  <div class="wrap">
+    <p class="eyebrow">Applications</p>
+    <h2>Six ways pods get used.</h2>
+    <p class="lead">Modular and lightweight, one unit can become many different structures.</p>
+    <div class="bento">
+      <article class="tile s4 dark rv"><div class="ico">🏠</div><h3>Emergency shelter</h3><p>Plastic debris and sand are often the most abundant materials in crisis zones. Pods can be produced locally and assembled quickly into dome-shaped shelters.</p></article>
+      <article class="tile s2 rv"><div class="ico">🌊</div><h3>Floating platforms</h3><p>Linked pods can form buoyant platforms for seasteading.</p></article>
+      <article class="tile s2 rv"><div class="ico">🪸</div><h3>Reef substrate</h3><p>Textured, inert surfaces give marine life something to colonise.</p></article>
+      <article class="tile s2 warm rv"><div class="ico">⛰️</div><h3>Living walls</h3><p>Fill pods with soil on slopes and let vegetation grow through.</p></article>
+      <article class="tile s2 rv"><div class="ico">🛡️</div><h3>Coastal defence</h3><p>Domed clusters help disperse wave energy along shorelines.</p></article>
+      <article class="tile s6 rv"><div class="ico">🎨</div><h3>Art & architecture</h3><p>Layered film makes every pod visually unique.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:20px">
+  <div class="wrap">
+    <div class="gal-head">
+      <div><p class="eyebrow">Gallery</p><h2 style="margin:0">Prototypes & process</h2></div>
+      <div class="filters" role="group" aria-label="Filter gallery">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="pods">Pods</button>
+        <button class="chip" data-f="process">Process</button>
+        <button class="chip" data-f="water">Water</button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery-grid">
+      <div class="g g1" data-t="pods" data-cap="Prototype 01"></div>
+      <div class="g g2" data-t="water" data-cap="Floating test"></div>
+      <div class="g g3" data-t="process" data-cap="Hot-sand fusion"></div>
+      <div class="g g4" data-t="process" data-cap="Layering film"></div>
+      <div class="g g5" data-t="pods" data-cap="Cluster of three"></div>
+    </div>
+    <p style="margin-top:14px;color:var(--muted);font-size:.85rem">Placeholder tiles — replace with real photos (background-image or &lt;img&gt;).</p>
+  </div>
+</section>
+
+<section id="events" style="padding-top:40px">
+  <div class="wrap">
+    <div class="event rv">
+      <div class="date"><b id="ev-day">18</b><span id="ev-month">Mar 2027</span></div>
+      <div>
+        <p class="eyebrow">Upcoming livestream</p>
+        <h3>Playing with hot sand: live fusion demo</h3>
+        <p>Watch the fusion process in real time and ask questions about structure and limits.</p>
+        <div class="count" id="count" aria-live="off">
+          <div><b id="cd">0</b><small>Days</small></div><div><b id="ch">0</b><small>Hrs</small></div><div><b id="cm">0</b><small>Min</small></div><div><b id="cs">0</b><small>Sec</small></div>
+        </div>
+      </div>
+      <a class="btn solid" href="#contact">Remind me →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <p class="eyebrow">Contact</p>
+      <h2>Let’s build something together.</h2>
+      <p class="lead" style="margin-bottom:30px">Questions, collaboration or a pilot project? Send a note and we’ll reply within a few days.</p>
+      <ul class="info">
+        <li><span>Email</span>hello@example.com</li>
+        <li><span>Location</span>Stamford, NY</li>
+        <li><span>Social</span>LinkedIn · YouTube</li>
+      </ul>
+    </div>
+    <form class="rv" id="form" novalidate>
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn solid" type="submit" style="justify-self:start">Send message</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Plasticrete. All rights reserved.</span>
+    <nav aria-label="Footer"><ul><li><a href="#about">About</a></li><li><a href="#uses">Uses</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true"><button aria-label="Close">×</button><div id="lb-art"></div></div>
+
+<script>
+(()=>{
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  // hex pattern for hero art
+  const hexes=$('#hexes'), R=46, w=Math.sqrt(3)*R;
+  let out='';
+  for(let r=0;r<6;r++)for(let c=0;c<5;c++){
+    const x=c*w+(r%2?w/2:0)+20, y=r*R*1.5+40;
+    const p=[...Array(6)].map((_,i)=>{const a=Math.PI/180*(60*i-30);return (x+R*Math.cos(a)).toFixed(1)+','+(y+R*Math.sin(a)).toFixed(1)}).join(' ');
+    out+=`<polygon points="${p}"/>`;
+  }
+  hexes.innerHTML=out;
+
+  // mobile menu
+  const burger=$('#burger'), menu=$('#menu');
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  $$('#menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+  // active link
+  const links=$$('#menu a[href^="#"]:not(.btn)');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section[id]').forEach(s=>spy.observe(s));
+
+  // reveal + counters
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; e.target.classList.add('in'); io.unobserve(e.target);
+    const n=$('b[data-n]',e.target); if(n)count(n);
+  }),{threshold:.15});
+  $$('.rv').forEach(el=>io.observe(el));
+  function count(el){
+    const to=+el.dataset.n, suf=el.dataset.suffix||''; let t0;
+    const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }
+
+  // gallery filter + lightbox
+  $$('.chip').forEach(c=>c.addEventListener('click',()=>{
+    $$('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    $$('.g').forEach(g=>g.classList.toggle('hide',c.dataset.f!=='all'&&g.dataset.t!==c.dataset.f));
+  }));
+  const lb=$('#lb'), art=$('#lb-art');
+  $$('.g').forEach(g=>g.addEventListener('click',()=>{art.style.background=getComputedStyle(g).backgroundImage;art.textContent=g.dataset.cap;lb.classList.add('open')}));
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+  // countdown (next event is always ~60 days out so the demo never looks stale)
+  const target=new Date(Date.now()+60*864e5); target.setHours(18,0,0,0);
+  $('#ev-day').textContent=target.getDate();
+  $('#ev-month').textContent=target.toLocaleString('en',{month:'short',year:'numeric'});
+  const tick=()=>{let d=Math.max(0,target-Date.now());
+    const v=[864e5,36e5,6e4,1e3].map(u=>{const x=Math.floor(d/u);d-=x*u;return x});
+    ['cd','ch','cm','cs'].forEach((id,i)=>$('#'+id).textContent=String(v[i]).padStart(2,'0'))};
+  tick(); setInterval(tick,1000);
+
+  // form validation (front-end only — wire to your backend)
+  const form=$('#form'), msg=$('#msg');
+  form.addEventListener('submit',e=>{
+    e.preventDefault(); let ok=true;
+    $$('input,textarea',form).forEach(f=>{
+      const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));
+      f.classList.toggle('err',bad); if(bad)ok=false;
+    });
+    msg.className='msg '+(ok?'ok':'bad');
+    msg.textContent=ok?'Thanks — your message is ready to send (connect a backend to deliver it).':'Please fill in every field with valid details.';
+    if(ok)form.reset();
+  });
+})();
+</script>
+</body>
+</html>
